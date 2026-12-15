@@ -27,7 +27,7 @@
 ## Web 版（Qt for WebAssembly）
 
 デスクトップ版と同じ Qt アプリを WebAssembly にビルドして GitHub Pages で公開しています：
-**https://nanamitm.github.io/galton-board-simulator/**
+**https://nanaka5437.github.io/galton-board-simulator/**
 
 - 機能はデスクトップ版と同じ
 - パラメータはブラウザの `localStorage` に保存されます（「現在値を保存」で保存）
