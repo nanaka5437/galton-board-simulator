@@ -1,5 +1,6 @@
 name: Release
 
+# Builds the app and publishes a GitHub Release when a v* tag is pushed
 on:
   push:
     tags:
