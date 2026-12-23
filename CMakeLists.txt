@@ -50,6 +50,12 @@ if(EMSCRIPTEN)
         QT_WASM_INITIAL_MEMORY "64MB"
     )
 
+    # 画像ファイルは読み込まないので、画像形式・アイコン・TLS のプラグインは
+    # リンクしない。リンク時の最適化はサイズ優先にする。
+    qt_import_plugins(GaltonBoardSimulator
+        EXCLUDE_BY_TYPE imageformats iconengines vectorimageformats tls)
+    target_link_options(GaltonBoardSimulator PRIVATE -Oz)
+
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/wasm/index.html
                    ${CMAKE_CURRENT_BINARY_DIR}/index.html COPYONLY)
 endif()
