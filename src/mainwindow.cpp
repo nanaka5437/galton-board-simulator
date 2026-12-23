@@ -303,7 +303,19 @@ void MainWindow::setupUI()
     m_panelScroll->setFrameShape(QFrame::NoFrame);
     m_panelScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_panelScroll->viewport()->setAutoFillBackground(false);
-    m_panelScroll->setStyleSheet("background: transparent;");
+    // 透明化は選択リストのポップアップにも効き、白背景に白文字で読めなくなるので、
+    // ポップアップの配色を明示する。combobox-popup: 0 は、上下に白い帯が出る
+    // メニュー形式をやめて通常のリスト形式で開くための指定。
+    m_panelScroll->setStyleSheet(R"(
+        * { background: transparent; }
+        QComboBox { combobox-popup: 0; }
+        QComboBox QAbstractItemView {
+            background-color: #252535;
+            color: #ffffff;
+            selection-background-color: #00806a;
+            selection-color: #ffffff;
+        }
+    )");
     mainLayout->addWidget(m_panelScroll);
 #else
     mainLayout->addWidget(leftPanel);
